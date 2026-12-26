@@ -7,7 +7,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | Ordem | Item | Categoria | Tamanho | Risco | Estado |
 |---|---|---|---|---|---|
 | 1 | Política acoplada ao backend sem amarração | arquitetura | M | baixo | espera decisão |
-| 2 | CI não confere links nem as seções obrigatórias | confiabilidade | P | baixo | aberto |
+| 2 | CI não confere links nem as seções obrigatórias | confiabilidade | P | baixo | feito (PR #4) |
 | 3 | Trechos ambíguos na política | uso | P | médio | espera decisão |
 | 4 | Lista de páginas fixa na CI | confiabilidade | P | baixo | aberto |
 | 5 | `<head>` e CSS copiados nas duas páginas | arquitetura | P | baixo | aberto |
@@ -31,6 +31,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** apagar a seção de Uso limitado, quebrar o link da página inicial ou deixar o HTML mal formado passa verde.
 - **Conserto proposto:** acrescentar ao passo um `grep -q` para cada âncora obrigatória ("Uso limitado", "myaccount.google.com/permissions", "Contato", `href="privacidade.html"` no index) e conferir que cada `href` relativo aponta para um arquivo que existe.
 - **Risco de mexer:** baixo. Só a CI muda; um grep mal escrito dá falso vermelho, nunca derruba o site.
+- **Estado:** feito (PR #4)
 
 ### 3. Trechos ambíguos na política
 - **Problema:** "Ela não lê descrições para copiá-las" admite a leitura de que ela lê as descrições para outro fim. "As cópias criadas podem ser apagadas" não diz quem apaga nem como, e "excluído a pedido" não diz a quem se pede.
