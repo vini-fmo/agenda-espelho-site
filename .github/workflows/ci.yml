@@ -12,9 +12,16 @@ jobs:
       - name: Conferir que as páginas existem e não estão vazias
         run: |
           for f in index.html privacidade.html; do
+            test -s "$f" || { echo "página obrigatória faltando ou vazia: $f"; exit 1; }
+          done
+          achou=0
+          for f in *.html; do
+            test -e "$f" || continue
+            achou=1
             test -s "$f" || { echo "faltando ou vazio: $f"; exit 1; }
             grep -qi "<html" "$f" || { echo "sem <html>: $f"; exit 1; }
           done
+          test "$achou" = 1 || { echo "nenhum *.html na raiz do repositório"; exit 1; }
       - name: Conferir seções obrigatórias e links internos
         run: |
           exigir() {
@@ -26,7 +33,7 @@ jobs:
           exigir privacidade.html '<h2>Contato</h2>'
           exigir privacidade.html 'Última atualização'
           exigir index.html 'href="privacidade.html"'
-          for f in index.html privacidade.html; do
+          for f in *.html; do
             for h in $(grep -o -e 'href="[^"]*"' "$f" | sed -e 's/^href="//' -e 's/"$//'); do
               case "$h" in
                 http:*|https:*|mailto:*|data:*|'#'*) continue ;;
