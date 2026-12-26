@@ -10,7 +10,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 2 | CI não confere links nem as seções obrigatórias | confiabilidade | P | baixo | feito (PR #4) |
 | 3 | Trechos ambíguos na política | uso | P | médio | espera decisão |
 | 4 | Lista de páginas fixa na CI | confiabilidade | P | baixo | aberto |
-| 5 | `<head>` e CSS copiados nas duas páginas | arquitetura | P | baixo | aberto |
+| 5 | `<head>` e CSS copiados nas duas páginas | arquitetura | P | baixo | feito (PR #6) |
 | 6 | Nenhum registro de como o site é publicado | uso | P | baixo | feito (PR #5) |
 | 7 | Contato em texto puro, sem link | uso | P | baixo | aberto |
 | 8 | Páginas sem ícone declarado | gargalo | P | baixo | aberto |
@@ -53,6 +53,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** mudar a aparência exige editar cada página, e uma terceira página copia o bloco outra vez. As páginas tendem a divergir.
 - **Conserto proposto:** mover o CSS para `estilo.css` e ligá-lo com `<link rel="stylesheet">` nas duas páginas.
 - **Risco de mexer:** baixo. Se o caminho do CSS errar, a página perde só o estilo.
+- **Estado:** feito (PR #6)
 
 ### 6. Nenhum registro de como o site é publicado
 - **Problema:** o repositório não tem README nem doc. A publicação acontece pelo GitHub Pages, que roda sozinho a cada push na main: `gh run list` mostra o `pages build and deployment` junto com o merge do PR #1. Essa publicação fica fora do workflow versionado e não está escrita em lugar nenhum, nem qual URL foi cadastrada no Google.
