@@ -9,7 +9,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 1 | Política acoplada ao backend sem amarração | arquitetura | M | baixo | espera decisão |
 | 2 | CI não confere links nem as seções obrigatórias | confiabilidade | P | baixo | feito (PR #4) |
 | 3 | Trechos ambíguos na política | uso | P | médio | espera decisão |
-| 4 | Lista de páginas fixa na CI | confiabilidade | P | baixo | feito (PR #N) |
+| 4 | Lista de páginas fixa na CI | confiabilidade | P | baixo | feito (PR #7) |
 | 5 | `<head>` e CSS copiados nas duas páginas | arquitetura | P | baixo | aberto |
 | 6 | Nenhum registro de como o site é publicado | uso | P | baixo | feito (PR #5) |
 | 7 | Contato em texto puro, sem link | uso | P | baixo | aberto |
@@ -46,7 +46,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** uma página nova (por exemplo, termos de uso, que o Google costuma pedir junto) entra sem nenhuma conferência. Renomear uma página exige lembrar de mexer na CI.
 - **Conserto proposto:** iterar sobre `*.html` e manter a lista fixa só para as páginas obrigatórias, que precisam existir.
 - **Risco de mexer:** baixo.
-- **Estado:** feito (PR #N)
+- **Estado:** feito (PR #7)
 
 ### 5. `<head>` e CSS copiados nas duas páginas
 - **Problema:** a mesma regra de estilo e o mesmo cabeçalho estão repetidos em cada página.
