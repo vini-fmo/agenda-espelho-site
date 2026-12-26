@@ -12,7 +12,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 4 | Lista de páginas fixa na CI | confiabilidade | P | baixo | aberto |
 | 5 | `<head>` e CSS copiados nas duas páginas | arquitetura | P | baixo | feito (PR #6) |
 | 6 | Nenhum registro de como o site é publicado | uso | P | baixo | feito (PR #5) |
-| 7 | Contato em texto puro, sem link | uso | P | baixo | aberto |
+| 7 | Contato em texto puro, sem link | uso | P | baixo | feito (PR #8) |
 | 8 | Páginas sem ícone declarado | gargalo | P | baixo | aberto |
 | 9 | Action da CI presa por tag, não por SHA | confiabilidade | P | baixo | aberto |
 
@@ -69,6 +69,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** quem quer pedir a exclusão do índice (`privacidade.html:40`) precisa copiar o endereço à mão. No celular isso confunde.
 - **Conserto proposto:** envolver o endereço em `<a href="mailto:...">`.
 - **Risco de mexer:** baixo.
+- **Estado:** feito (PR #8)
 
 ### 8. Páginas sem ícone declarado
 - **Problema:** nenhuma página declara ícone, e o navegador pede `/favicon.ico` por conta própria.
