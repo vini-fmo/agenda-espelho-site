@@ -8,7 +8,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 |---|---|---|---|---|---|
 | 1 | Política acoplada ao backend sem amarração | arquitetura | M | baixo | espera decisão |
 | 2 | CI não confere links nem as seções obrigatórias | confiabilidade | P | baixo | feito (PR #4) |
-| 3 | Trechos ambíguos na política | uso | P | médio | espera decisão |
+| 3 | Trechos ambíguos na política | uso | P | médio | feito (PR #11) |
 | 4 | Lista de páginas fixa na CI | confiabilidade | P | baixo | feito (PR #7) |
 | 5 | `<head>` e CSS copiados nas duas páginas | arquitetura | P | baixo | feito (PR #6) |
 | 6 | Nenhum registro de como o site é publicado | uso | P | baixo | feito (PR #5) |
@@ -39,6 +39,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** quem lê (o titular ou o revisor do Google) não sabe o que acontece com os dados ao revogar. É o tipo de frase que o revisor devolve pedindo esclarecimento.
 - **Conserto proposto:** reescrever na voz ativa. Por exemplo: "A ferramenta não copia descrições" e "Ao revogar, o desenvolvedor apaga as cópias e o índice; para pedir, escreva para o contato abaixo".
 - **Risco de mexer:** médio, porque é texto com efeito legal e de verificação. Espera decisão do Vinícius sobre a redação.
+- **Estado:** feito (PR #11)
 
 ### 4. Lista de páginas fixa na CI
 - **Problema:** os nomes das páginas estão escritos no laço da CI.
