@@ -2,7 +2,9 @@
 
 **O que vale a pena agora:** (1) item 1: a política descreve escopos e comportamento de um backend que vive em outro repositório, sem nada que obrigue as duas coisas a mudarem juntas. A política deixa de valer sem ninguém perceber e a verificação do app no Google pode cair. (2) item 2: a CI só confere que o arquivo existe e tem `<html`. Um link quebrado ou uma seção obrigatória apagada passam verde. (3) item 3: dois trechos da política são ambíguos ("não lê descrições para copiá-las", "podem ser apagadas"), e é isso que um revisor do Google lê. A redação é do Vinícius (espera decisão).
 
-Escopo da revisão: os três arquivos versionados na main (`index.html`, `privacidade.html`, `.github/workflows/ci.yml`), no commit 047a81a. É um site estático de duas páginas, sem backend neste repositório. Não há gargalo de desempenho que valha registrar: a CI faz um único laço de `test`/`grep`. Medido com `gh run list --limit 3` em 25/12/2026: o job `ci` levou 11 s na main e 6 s no PR, e o `pages build and deployment` levou 37 s. O item 8 é a única leitura desnecessária, e é menor.
+**Abertos de hoje (27/12):** item 9 (checkout por tag), item 10 (README repete a lista da CI sem conferência), item 11 (workflow sem `permissions`) e item 12 (contato de domínio de trabalho, espera decisão do Vinícius). Pelo que vale a pena: 10, 11, 9, 12.
+
+Escopo da revisão: os três arquivos versionados na main (`index.html`, `privacidade.html`, `.github/workflows/ci.yml`), no commit 047a81a. Revisão de 27/12/2026 no commit c33e9b8, sobre os arquivos de hoje (`README.md`, `estilo.css`, `docs/`, as duas páginas e o `ci.yml`): acrescentou os itens 10 a 12. Ficaram de fora, por já estarem numa tarefa, o HTML bem formado e os alvos de `src` (PR #13 aberto), o checkout por SHA (item 9) e os trechos ambíguos (item 3). A hipótese de que o Pages publica por fora da CI já está no item 6 e no README, e não virou item novo. A ligação entre a data da política e o texto é parte do item 1. É um site estático de duas páginas, sem backend neste repositório. Não há gargalo de desempenho que valha registrar: a CI faz um único laço de `test`/`grep`. Medido com `gh run list --limit 3` em 25/12/2026: o job `ci` levou 11 s na main e 6 s no PR, e o `pages build and deployment` levou 37 s. O item 8 é a única leitura desnecessária, e é menor.
 
 | Ordem | Item | Categoria | Tamanho | Risco | Estado |
 |---|---|---|---|---|---|
@@ -15,6 +17,9 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 7 | Contato em texto puro, sem link | uso | P | baixo | feito (PR #8) |
 | 8 | Páginas sem ícone declarado | gargalo | P | baixo | feito (PR #9) |
 | 9 | Action da CI presa por tag, não por SHA | confiabilidade | P | baixo | aberto |
+| 10 | README repete a lista da CI e das páginas sem conferência | confiabilidade | P | baixo | aberto |
+| 11 | Workflow sem `permissions` e sem `concurrency` | confiabilidade | P | baixo | aberto |
+| 12 | Contato da política é de um domínio de trabalho | uso | P | baixo | espera decisão |
 
 ## Detalhe dos itens
 
@@ -87,3 +92,27 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** se a tag for movida, a CI roda outro código sem que nada mude no repositório. O risco é pequeno porque o job não tem segredo, mas a CI deixa de ser reproduzível.
 - **Conserto proposto:** fixar `actions/checkout@<sha>` com a versão num comentário e deixar o Dependabot atualizar.
 - **Risco de mexer:** baixo.
+
+### 10. README repete a lista da CI e das páginas sem conferência
+- **Problema:** a seção CI do README copia à mão os passos do `ci.yml` e a lista de âncoras obrigatórias. Nada confere um contra o outro. Já divergiram uma vez (o README dizia que a CI não conferia links, depois do PR #4), e o PR da CI de 27/12 muda o `ci.yml` e o README ao mesmo tempo, sem trava que impeça o próximo de mudar só um.
+- **Prova:** `README.md:27-34` (passos e âncoras escritos à mão) contra `.github/workflows/ci.yml:22` (`grep -qi "<html"`) e `.github/workflows/ci.yml:30-35` (as seis linhas `exigir`). Hoje as duas listas batem; a única amarração é a memória de quem edita.
+- **Efeito prático:** uma âncora nova no `ci.yml` sem README, ou o inverso, deixa o README dizendo o que a CI não faz (ou calando o que ela faz). Quem decide pelo README confia numa conferência que não existe.
+- **Conserto proposto:** o README remete ao `ci.yml` pelo nome do passo e lista só o que é estável (o que cada passo protege), sem repetir as âncoras. Alternativa mais cara: um passo da CI que confere que cada âncora das linhas `exigir` aparece no README.
+- **Risco de mexer:** baixo. Só texto; a alternativa com passo novo pode dar falso vermelho.
+- **Estado:** aberto
+
+### 11. Workflow sem `permissions` e sem `concurrency`
+- **Problema:** o workflow não declara o que o `GITHUB_TOKEN` pode fazer nem cancela execuções repetidas do mesmo branch.
+- **Prova:** `.github/workflows/ci.yml:1-9` (cabeçalho até `runs-on`). `grep -n -e permissions -e concurrency .github/workflows/ci.yml` só acha a linha 32, que é o texto `myaccount.google.com/permissions` de uma âncora, não uma chave do workflow.
+- **Efeito prático:** sem `permissions:`, o token herda o padrão do repositório, que não foi consultado aqui (hipótese: se o padrão for leitura e escrita, o job tem mais poder do que precisa, embora hoje só leia arquivos). Sem `concurrency`, dois pushes seguidos no mesmo PR rodam duas CIs; o custo é pequeno, pois a CI leva segundos.
+- **Conserto proposto:** `permissions: contents: read` no topo e, se quiser, `concurrency` com `cancel-in-progress` para pull request.
+- **Risco de mexer:** baixo. Se um passo futuro precisar escrever, falha com erro de permissão claro.
+- **Estado:** aberto
+
+### 12. Contato da política é de um domínio de trabalho
+- **Problema:** o único contato da política, a quem o titular pede a exclusão do índice, usa um domínio de empresa (`skyventure.com.br`), e a página descreve uma ferramenta de uso pessoal e não comercial.
+- **Prova:** `privacidade.html:44` (`mailto:` e texto do endereço); `privacidade.html:11` (uso pessoal e não comercial) e `privacidade.html:41` (exclusão a pedido pelo contato).
+- **Efeito prático (hipótese, não verificada):** se a caixa deixar de existir ou mudar de dono, o pedido de exclusão e o contato do revisor do Google ficam sem resposta. Um revisor também pode estranhar o domínio de empresa num app declarado pessoal.
+- **Conserto proposto:** confirmar que a caixa continua sob controle do desenvolvedor, ou trocar por um endereço pessoal estável. Trocar é mexer em texto de política (valem as regras do item 3 e da CI).
+- **Risco de mexer:** baixo se só confirmar; médio se trocar, pelo mesmo motivo do item 3.
+- **Estado:** espera decisão do Vinícius sobre se o contato atual é o que ele quer manter na política
