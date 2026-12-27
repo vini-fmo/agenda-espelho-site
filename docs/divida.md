@@ -13,7 +13,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 5 | `<head>` e CSS copiados nas duas páginas | arquitetura | P | baixo | feito (PR #6) |
 | 6 | Nenhum registro de como o site é publicado | uso | P | baixo | feito (PR #5) |
 | 7 | Contato em texto puro, sem link | uso | P | baixo | aberto |
-| 8 | Páginas sem ícone declarado | gargalo | P | baixo | aberto |
+| 8 | Páginas sem ícone declarado | gargalo | P | baixo | feito (PR #9) |
 | 9 | Action da CI presa por tag, não por SHA | confiabilidade | P | baixo | aberto |
 
 ## Detalhe dos itens
@@ -77,6 +77,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático (hipótese, não medida, pelo comportamento padrão dos navegadores):** uma requisição a mais com 404 em cada primeira visita, que aparece no console. Efeito pequeno.
 - **Conserto proposto:** `<link rel="icon" href="data:,">` no `<head>`, ou um `favicon.ico` na raiz.
 - **Risco de mexer:** baixo.
+- **Estado:** feito (PR #9)
 
 ### 9. Action da CI presa por tag, não por SHA
 - **Problema:** o checkout usa a tag móvel `v4`.
