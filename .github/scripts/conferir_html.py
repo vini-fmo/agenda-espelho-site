@@ -17,24 +17,24 @@ VAZIOS = {
 
 
 class Conferidor(HTMLParser):
-    def __init__(self, arquivo):
+    def __init__(self, arquivo: str) -> None:
         super().__init__(convert_charrefs=True)
         self.arquivo = arquivo
-        self.pilha = []  # (tag, linha)
-        self.erros = []
+        self.pilha: list[tuple[str, int]] = []  # (tag, linha)
+        self.erros: list[str] = []
 
-    def _erro(self, linha, tag, motivo):
+    def _erro(self, linha: int, tag: str, motivo: str) -> None:
         self.erros.append(f"{self.arquivo}:{linha}:{tag}: {motivo}")
 
-    def handle_starttag(self, tag, attrs):
+    def handle_starttag(self, tag: str, attrs: list) -> None:
         if tag not in VAZIOS:
             self.pilha.append((tag, self.getpos()[0]))
 
-    def handle_startendtag(self, tag, attrs):
+    def handle_startendtag(self, tag: str, attrs: list) -> None:
         # <tag/> já vem fechada
         pass
 
-    def handle_endtag(self, tag):
+    def handle_endtag(self, tag: str) -> None:
         linha = self.getpos()[0]
         if tag in VAZIOS:
             return
@@ -50,14 +50,14 @@ class Conferidor(HTMLParser):
             )  # fmt: skip
         self.pilha.pop()
 
-    def fim(self):
+    def fim(self) -> list[str]:
         self.close()
         for tag, linha in self.pilha:
             self._erro(linha, tag, "abre e não fecha")
         return self.erros
 
 
-def conferir(caminho):
+def conferir(caminho: str) -> list[str]:
     with open(caminho, encoding="utf-8") as f:
         texto = f.read()
     c = Conferidor(caminho)
@@ -65,7 +65,7 @@ def conferir(caminho):
     return c.fim()
 
 
-def main(argv):
+def main(argv: list[str]) -> int:
     if not argv:
         print("uso: conferir_html.py arquivo.html [...]", file=sys.stderr)
         return 2
