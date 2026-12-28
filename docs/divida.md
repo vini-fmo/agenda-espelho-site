@@ -43,7 +43,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Prova:** `privacidade.html:19`, `privacidade.html:40`.
 - **Efeito prático:** quem lê (o titular ou o revisor do Google) não sabe o que acontece com os dados ao revogar. É o tipo de frase que o revisor devolve pedindo esclarecimento.
 - **Conserto proposto:** reescrever na voz ativa. Por exemplo: "A ferramenta não copia descrições" e "Ao revogar, o desenvolvedor apaga as cópias e o índice; para pedir, escreva para o contato abaixo".
-- **Risco de mexer:** médio, porque é texto com efeito legal e de verificação. Espera decisão do Vinícius sobre a redação.
+- **Risco de mexer:** médio, porque é texto com efeito legal e de verificação. Redação decidida no PR #11.
 - **Estado:** feito (PR #11)
 
 ### 4. Lista de páginas fixa na CI
