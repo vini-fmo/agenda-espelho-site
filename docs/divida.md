@@ -17,7 +17,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 7 | Contato em texto puro, sem link | uso | P | baixo | feito (PR #8) |
 | 8 | Páginas sem ícone declarado | gargalo | P | baixo | feito (PR #9) |
 | 9 | Action da CI presa por tag, não por SHA | confiabilidade | P | baixo | aberto |
-| 10 | README repete a lista da CI e das páginas sem conferência | confiabilidade | P | baixo | aberto |
+| 10 | README repete a lista da CI e das páginas sem conferência | confiabilidade | P | baixo | feito (PR #18) |
 | 11 | Workflow sem `permissions` e sem `concurrency` | confiabilidade | P | baixo | aberto |
 | 12 | Contato da política é de um domínio de trabalho | uso | P | baixo | espera decisão |
 
@@ -99,7 +99,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** uma âncora nova no `ci.yml` sem README, ou o inverso, deixa o README dizendo o que a CI não faz (ou calando o que ela faz). Quem decide pelo README confia numa conferência que não existe.
 - **Conserto proposto:** o README remete ao `ci.yml` pelo nome do passo e lista só o que é estável (o que cada passo protege), sem repetir as âncoras. Alternativa mais cara: um passo da CI que confere que cada âncora das linhas `exigir` aparece no README.
 - **Risco de mexer:** baixo. Só texto; a alternativa com passo novo pode dar falso vermelho.
-- **Estado:** aberto
+- **Estado:** feito (PR #18)
 
 ### 11. Workflow sem `permissions` e sem `concurrency`
 - **Problema:** o workflow não declara o que o `GITHUB_TOKEN` pode fazer nem cancela execuções repetidas do mesmo branch.
