@@ -24,14 +24,12 @@ URLs padrão do Pages (não verificadas; confirmar com o Vinícius qual URL est�
 
 ## CI
 
-Workflow `ci` (`.github/workflows/ci.yml`), job `html`, roda em pull request e em push na `main`. Passos, na ordem:
+Workflow `ci` (`.github/workflows/ci.yml`), job `html`, roda em pull request e em push na `main`. Passos, na ordem (o nome é o `name:` do passo no `ci.yml`):
 
-1. `index.html` e `privacidade.html` existem e não estão vazias.
-2. Todo `*.html` da raiz não está vazio e contém `<html` (sem diferenciar maiúsculas). Se não houver nenhum `*.html` na raiz, falha.
-3. Âncoras obrigatórias, busca literal:
-   - em `privacidade.html`: `Uso limitado`, `api-services-user-data-policy`, `myaccount.google.com/permissions`, `<h2>Contato</h2>`, `Última atualização`;
-   - em `index.html`: `href="privacidade.html"`.
-4. Links internos: em todo `*.html` da raiz, cada `href="..."` e `src="..."` aponta para um arquivo que existe e não está vazio (a parte depois de `#` é descartada). Os alvos são lidos linha a linha, então um valor com espaço é um alvo só. Ignora `http:`, `https:`, `mailto:`, `data:` e `#...`.
-5. Tags: `python3 .github/scripts/conferir_html.py *.html` (o `python3` do `ubuntu-latest`, sem dependência) falha, com mensagem `arquivo:linha:tag`, se uma tag não vazia abre e não fecha, fecha sem ter aberto ou fecha fora de ordem. Elementos vazios aceitos sem fechamento: `area`, `base`, `br`, `col`, `embed`, `hr`, `img`, `input`, `link`, `meta`, `source`, `track`, `wbr`. `p` e `li` têm fechamento obrigatório (decisão em `docs/decisoes/2026-12-27-html-p-li-fechamento-obrigatorio.md`).
+1. `Conferir que as páginas existem e não estão vazias`: protege contra publicar página faltando, vazia ou sem `<html`.
+2. `Conferir seções obrigatórias e links internos`: protege o que o Google exige na política de privacidade e os links entre as páginas.
+3. `Conferir que as tags HTML abrem e fecham em ordem`: protege contra tag que abre e não fecha, fecha sem abrir ou fecha fora de ordem. `p` e `li` têm fechamento obrigatório (decisão em `docs/decisoes/2026-12-27-html-p-li-fechamento-obrigatorio.md`).
 
-Testes do script: `pytest` (arquivo `tests/test_conferir_html.py`). A CI do GitHub não roda o pytest; roda só o passo 5.
+A lista exata de âncoras obrigatórias e das exceções de link está no `ci.yml`, e é lá que se muda; este README não a repete.
+
+Testes do script: `pytest` (arquivo `tests/test_conferir_html.py`). A CI do GitHub não roda o pytest; roda só o script `.github/scripts/conferir_html.py`, no passo `Conferir que as tags HTML abrem e fecham em ordem`.
