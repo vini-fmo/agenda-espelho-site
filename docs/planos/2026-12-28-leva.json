@@ -1,0 +1,111 @@
+[
+  {
+    "titulo": "Fechar D3 em docs/divida.md: a redação proposta no PR #11 já está na main",
+    "repo": "vini-fmo/agenda-espelho-site",
+    "risco": {
+      "nivel": "leve",
+      "motivo": "Só docs/divida.md muda: o estado do item 3 e as duas frases do topo que o citam. Política publicada, CI, Pages, segredo e dado pessoal ficam como estão."
+    },
+    "modelo": "claude-haiku-5-5",
+    "effort": "low",
+    "prioridade": 3,
+    "depende_de": [
+      "vini-fmo/agenda-espelho-site#11"
+    ],
+    "max_budget_usd": 0.8,
+    "max_turns": 15,
+    "rotas_backend": [],
+    "prompt": "CONTEXTO: Repositório vini-fmo/agenda-espelho-site, um site estático de duas páginas publicado pelo GitHub Pages a cada merge na main. O item 3 de docs/divida.md (trechos ambíguos na política, tamanho P) diz no detalhe: 'espera decisão (proposta de redação no PR #11; vira \"feito\" só depois do merge)'. O PR #11 foi mergeado em 27/12 (gh pr view 11 --json state,mergedAt), e privacidade.html já traz as duas frases novas: 'A ferramenta não copia a descrição dos eventos' e 'o desenvolvedor exclui o índice local quando o titular pedir pelo contato abaixo'. O estado do item ficou para trás: a tabela e o detalhe ainda dizem 'espera decisão', e o parágrafo 'O que vale a pena agora' ainda lista o item 3 como pendente.\n\nO QUE FAZER:\n1. Confira com gh pr view 11 --json state,mergedAt e com grep -n -F -e 'não copia a descrição' privacidade.html que o PR está mergeado e que a frase está na main. Se não estiver, pare e diga isso no PR, sem mexer na dívida.\n2. Em docs/divida.md, mude o estado do item 3 para 'feito (PR #11)' na coluna Estado da tabela e na linha '- **Estado:**' do detalhe.\n3. No parágrafo 'O que vale a pena agora', tire o item 3 da lista de pendentes, ou diga numa frase curta que ele foi feito no PR #11. Não mexa no resto do parágrafo nem na linha 'Abertos de hoje'.\n\nPRONTO QUANDO: git diff origin/main -- docs/divida.md mostra só a linha da tabela do item 3, a linha de Estado do detalhe do item 3 e o parágrafo do topo (cole o diff no PR); grep -n -e '| 3 |' docs/divida.md mostra 'feito (PR #11)' (cole a saída); a CI do PR está verde (gh run list --branch <branch> --limit 3, cole a linha). O conserto foi no PR #11, então o estado cita o #11, não o número deste PR. Não há xfail no repositório (um Grep de xfail em tests/ não acha nada), logo não há marca a inverter.\n\nNÃO FAZER: não mudar privacidade.html, a CI, o README nem outro item da dívida; não copiar o e-mail de contato para o corpo do PR.\n\nREGRAS DA CASA: (1) O repositório não tem CLAUDE.md nem modelo de PR. Se a realidade contradisser este prompt, pare e explique no PR. (2) Branch próprio a partir da main atualizada, nunca commit na main; push só para origin, sem --force; PR com a CI do GitHub; confira a CI no máximo uma vez no fim. (3) Nunca leia secrets/ nem dados/. (4) Antes do commit rode pytest -q e ruff check . e cole as duas saídas no PR (hoje: '4 passed' e 'All checks passed!'). (5) Todo merge na main publica o site sozinho pelo GitHub Pages. Não renomeie index.html nem privacidade.html. (6) No corpo do PR escreva 'Rotas do backend: nenhuma'. Use os 7 itens da Definition of Done do jarvis-hub (não há .github/pull_request_template.md aqui), cada um com a linha Evidência, e a seção Como voltar. (7) Texto em português. (8) Título do PR começa com [VERDE]; commit termina com a linha Co-Authored-By do modelo em uso. (9) Não dê git add em __pycache__/ nem em tmp/: o repositório ainda não tem .gitignore."
+  },
+  {
+    "titulo": "Criar o .gitignore do site: __pycache__, .pytest_cache, .venv e tmp",
+    "repo": "vini-fmo/agenda-espelho-site",
+    "risco": {
+      "nivel": "critico",
+      "motivo": "Cria .gitignore na raiz, e .gitignore está nos caminhos críticos de regras/revisor/riscos/comum.yml (o perfil agenda-espelho herda dele). Nenhum arquivo versionado muda; as páginas, a CI, o Pages, os segredos e os dados pessoais ficam como estão, mas espera o Vinícius."
+    },
+    "modelo": "claude-haiku-5-5",
+    "effort": "low",
+    "prioridade": 3,
+    "depende_de": [
+      "vini-fmo/agenda-espelho-site#13"
+    ],
+    "max_budget_usd": 0.8,
+    "max_turns": 15,
+    "rotas_backend": [],
+    "prompt": "CONTEXTO: Repositório vini-fmo/agenda-espelho-site, um site estático publicado pelo GitHub Pages a cada merge na main. Desde o PR #13 o repositório tem Python (.github/scripts/conferir_html.py e tests/test_conferir_html.py), mas não tem .gitignore (git ls-tree --name-only origin/main não lista nenhum). Depois de um pytest, git status mostra '?? .github/scripts/__pycache__/' e '?? tests/__pycache__/'. O executor do jarvis-hub escreve o corpo do PR em tmp/pr_corpo.md achando que tmp/ é ignorado, mas aqui git check-ignore tmp/pr_corpo.md sai com 1 (não ignorado). Um git add . pode subir o cache ou o corpo do PR, e o Pages publica o que estiver na raiz da main.\n\nO QUE FAZER:\n1. Crie .gitignore na raiz com, uma por linha: __pycache__/, *.pyc, .pytest_cache/, .ruff_cache/, .venv/ e tmp/. Nada além disso.\n2. Confira que nenhum arquivo versionado fica ignorado: git ls-files -i -c --exclude-standard não pode listar nada.\n\nPRONTO QUANDO: depois de pytest -q, git status --short não mostra __pycache__ (cole a saída); git check-ignore -v tmp/pr_corpo.md tests/__pycache__ .venv mostra a regra de cada um (cole); git ls-files -i -c --exclude-standard sai vazio (cole o comando e diga que saiu vazio); a CI do PR está verde (gh run list --branch <branch> --limit 3, cole a linha). A tarefa não sai de docs/divida.md e não muda o estado de nenhum item; não há xfail ligado.\n\nNÃO FAZER: não mudar páginas, CI, README nem docs/divida.md; não ignorar *.html, *.css, docs/, tests/ nem .github/.\n\nREGRAS DA CASA: (1) O repositório não tem CLAUDE.md nem modelo de PR. Se a realidade contradisser este prompt, pare e explique no PR. (2) Branch próprio a partir da main atualizada, nunca commit na main; push só para origin, sem --force; PR com a CI do GitHub; confira a CI no máximo uma vez no fim. (3) Nunca leia secrets/ nem dados/. (4) Antes do commit rode pytest -q e ruff check . e cole as duas saídas no PR (hoje: '4 passed' e 'All checks passed!'). (5) Todo merge na main publica o site sozinho pelo GitHub Pages. Não renomeie index.html nem privacidade.html. (6) No corpo do PR escreva 'Rotas do backend: nenhuma'. Use os 7 itens da Definition of Done do jarvis-hub (não há .github/pull_request_template.md aqui), cada um com a linha Evidência, e a seção Como voltar. (7) Texto em português. (8) Título do PR começa com [CRITICO]; commit termina com a linha Co-Authored-By do modelo em uso."
+  },
+  {
+    "titulo": "Corrigir D10: README diz o que cada passo da CI protege e remete ao ci.yml, sem repetir a lista de âncoras",
+    "repo": "vini-fmo/agenda-espelho-site",
+    "risco": {
+      "nivel": "leve",
+      "motivo": "Só README.md e a linha do item 10 em docs/divida.md mudam. A CI, as páginas, o Pages, os segredos e os dados pessoais ficam como estão."
+    },
+    "modelo": "claude-sonnet-5-5",
+    "effort": "low",
+    "prioridade": 3,
+    "depende_de": [
+      "Fechar D3 em docs/divida.md: a redação proposta no PR #11 já está na main"
+    ],
+    "max_budget_usd": 1.5,
+    "max_turns": 25,
+    "rotas_backend": [],
+    "prompt": "CONTEXTO: Repositório vini-fmo/agenda-espelho-site, um site estático publicado pelo GitHub Pages a cada merge na main. Item 10 de docs/divida.md (tamanho P, risco de mexer baixo, aberto): a seção CI do README.md copia à mão os passos do .github/workflows/ci.yml e a lista de âncoras obrigatórias (as linhas 'exigir'), e nada confere um contra o outro. Relato não verificado: o README já esteve errado uma vez depois do PR #4, e o PR #13 mudou o README e o ci.yml juntos (docs/divida.md, item 10). O conserto proposto na dívida: o README remete ao ci.yml pelo nome de cada passo e diz só o que é estável (o que cada passo protege), sem repetir as âncoras. A alternativa mais cara (um passo da CI que confere o README) fica de fora desta tarefa. Leia o README.md, o ci.yml e o item 10 da dívida na main na hora da tarefa.\n\nO QUE FAZER:\n1. Reescreva a seção CI do README.md: uma linha por passo do job html, citando o nome do passo exatamente como está no 'name:' do ci.yml e dizendo o que ele protege em uma frase (por exemplo: o passo de seções e links protege o que o Google exige na política e os links entre as páginas). Diga que a lista exata de âncoras e de exceções de link está no ci.yml e que é lá que se muda.\n2. Mantenha a frase sobre os testes do script (pytest em tests/test_conferir_html.py) e o que a CI do GitHub roda ou não roda hoje, conferindo no ci.yml. Mantenha o link para a decisão de p e li em docs/decisoes/.\n3. Não mexa nas seções Publicação nem Páginas.\n4. Em docs/divida.md, mude o item 10 para 'feito (PR #N)' com o número deste PR, na coluna Estado da tabela e na linha '- **Estado:**' do detalhe. Abra o PR e acrescente o número num segundo commit no mesmo branch. Não mexa em outro item nem no parágrafo do topo.\n\nPRONTO QUANDO: grep -c -F -e 'api-services-user-data-policy' README.md dá 0 e grep -c -F -e 'myaccount.google.com/permissions' README.md dá 0 (cole as duas); cada nome de passo citado no README aparece igual em grep -n -e 'name:' .github/workflows/ci.yml (cole a saída e os nomes); git diff origin/main --stat mostra só README.md e docs/divida.md; o item 10 está como 'feito (PR #N)' na tabela e no detalhe (grep -n -e '| 10 |' docs/divida.md, cole); a CI do PR está verde (gh run list --branch <branch> --limit 3, cole a linha). Não há xfail no repositório (Grep de xfail em tests/ não acha nada), logo não há marca a inverter.\n\nNÃO FAZER: não mudar o ci.yml, as páginas nem o script; não chamar gh api.\n\nREGRAS DA CASA: (1) O repositório não tem CLAUDE.md nem modelo de PR. Se a realidade contradisser este prompt, pare e explique no PR. (2) Branch próprio a partir da main atualizada, nunca commit na main; push só para origin, sem --force; PR com a CI do GitHub; confira a CI no máximo uma vez no fim. (3) Nunca leia secrets/ nem dados/. (4) Antes do commit rode pytest -q e ruff check . e cole as duas saídas no PR (hoje: '4 passed' e 'All checks passed!'). (5) Todo merge na main publica o site sozinho pelo GitHub Pages. Não renomeie index.html nem privacidade.html. (6) No corpo do PR escreva 'Rotas do backend: nenhuma'. Use os 7 itens da Definition of Done do jarvis-hub (não há .github/pull_request_template.md aqui), cada um com a linha Evidência, e a seção Como voltar. (7) Texto em português. (8) Título do PR começa com [VERDE]; commit termina com a linha Co-Authored-By do modelo em uso. (9) Não dê git add em __pycache__/ nem em tmp/."
+  },
+  {
+    "titulo": "Corrigir D11: workflow da CI com permissions contents read e concurrency que cancela execução repetida em pull request",
+    "repo": "vini-fmo/agenda-espelho-site",
+    "risco": {
+      "nivel": "critico",
+      "motivo": "Muda .github/workflows/ci.yml (configuração de CI, critico em regras/revisor/riscos/comum.yml) e o que o GITHUB_TOKEN pode fazer, que é permissão, logo segurança. Só reduz poder e não toca o Pages, mas espera o Vinícius."
+    },
+    "modelo": "claude-sonnet-5-5",
+    "effort": "medium",
+    "prioridade": 3,
+    "depende_de": [
+      "Corrigir D10: README diz o que cada passo da CI protege e remete ao ci.yml, sem repetir a lista de âncoras"
+    ],
+    "max_budget_usd": 1.5,
+    "max_turns": 25,
+    "rotas_backend": [],
+    "prompt": "CONTEXTO: Repositório vini-fmo/agenda-espelho-site, um site estático publicado pelo GitHub Pages a cada merge na main. Item 11 de docs/divida.md (tamanho P, risco de mexer baixo, aberto): o .github/workflows/ci.yml não declara permissions nem concurrency. Sem permissions, o GITHUB_TOKEN herda o padrão do repositório, que não foi consultado (hipótese da dívida: se for leitura e escrita, o job tem mais poder do que precisa). O job html só faz checkout, roda shell e python3 e não escreve nada no repositório. A publicação do Pages roda por fora deste workflow ('pages build and deployment') e não depende dele. Leia o ci.yml e o item 11 na main na hora da tarefa. O item 9 (checkout por SHA) está numa tarefa da leva de 26/12 e muda só a linha do uses:.\n\nO QUE FAZER:\n1. No topo do ci.yml, entre o bloco on: e o jobs:, acrescente 'permissions:' com 'contents: read' e nada mais.\n2. Acrescente concurrency com group pelo nome do workflow e pela ref (github.workflow e github.ref) e cancel-in-progress verdadeiro só em pull request (github.event_name == 'pull_request'), para não cancelar a CI de um push na main.\n3. Em docs/divida.md, mude o item 11 para 'feito (PR #N)' com o número deste PR, na coluna Estado da tabela e na linha '- **Estado:**' do detalhe. Abra o PR e acrescente o número num segundo commit no mesmo branch.\n4. Se o README citar permissions ou concurrency, ajuste; se não citar, não mexa nele.\n\nPRONTO QUANDO: git diff origin/main -- .github/workflows/ci.yml só acrescenta linhas no cabeçalho (cole o diff); grep -n -e '^permissions:' -e '^concurrency:' .github/workflows/ci.yml acha as duas chaves (cole); a CI do PR está verde e roda os mesmos passos de antes (gh run list --branch <branch> --limit 3 e gh run view <id> com a lista de passos, cole); o item 11 está como 'feito (PR #N)' na tabela e no detalhe. Não há xfail no repositório (Grep de xfail em tests/ não acha nada), logo não há marca a inverter. No PR, diga que a permissão padrão do repositório não foi consultada (não chame gh api) e que a mudança vale nos dois casos.\n\nNÃO FAZER: não mexer na linha uses: (item 9), no gatilho on:, no timeout, nos passos nem nas linhas 'exigir'; não acrescentar action; não mudar páginas nem a configuração do Pages; não chamar gh api.\n\nREGRAS DA CASA: (1) O repositório não tem CLAUDE.md nem modelo de PR. Se a realidade contradisser este prompt, pare e explique no PR. (2) Branch próprio a partir da main atualizada, nunca commit na main; push só para origin, sem --force; PR com a CI do GitHub; confira a CI no máximo uma vez no fim. (3) Nunca leia secrets/ nem dados/. (4) Antes do commit rode pytest -q e ruff check . e cole as duas saídas no PR (hoje: '4 passed' e 'All checks passed!'). (5) Todo merge na main publica o site sozinho pelo GitHub Pages. Não renomeie index.html nem privacidade.html. (6) No corpo do PR escreva 'Rotas do backend: nenhuma'. Use os 7 itens da Definition of Done do jarvis-hub (não há .github/pull_request_template.md aqui), cada um com a linha Evidência, e a seção Como voltar. (7) Texto em português. (8) Título do PR começa com [CRITICO]; commit termina com a linha Co-Authored-By do modelo em uso. (9) Não dê git add em __pycache__/ nem em tmp/."
+  },
+  {
+    "titulo": "CI roda o pytest dos testes de conferir_html.py, com o pytest fixado em requirements-dev.txt",
+    "repo": "vini-fmo/agenda-espelho-site",
+    "risco": {
+      "nivel": "critico",
+      "motivo": "Muda .github/workflows/ci.yml (configuração de CI, critico em regras/revisor/riscos/comum.yml) e põe dependência nova baixada do PyPI no job. Não toca o Pages, as páginas, os segredos nem os dados pessoais, mas espera o Vinícius."
+    },
+    "modelo": "claude-sonnet-5-5",
+    "effort": "medium",
+    "prioridade": 4,
+    "depende_de": [
+      "Corrigir D11: workflow da CI com permissions contents read e concurrency que cancela execução repetida em pull request",
+      "Criar o .gitignore do site: __pycache__, .pytest_cache, .venv e tmp"
+    ],
+    "max_budget_usd": 2.5,
+    "max_turns": 35,
+    "rotas_backend": [],
+    "prompt": "CONTEXTO: Repositório vini-fmo/agenda-espelho-site, um site estático publicado pelo GitHub Pages a cada merge na main. O PR #13 trouxe .github/scripts/conferir_html.py e quatro testes em tests/test_conferir_html.py, mas o README diz: 'A CI do GitHub não roda o pytest; roda só o passo 5'. Uma mudança no script que quebre um teste passa verde no GitHub, e a regra de tags pode parar de pegar o </ul> apagado sem ninguém ver. O ubuntu-latest traz python3, mas o pytest não vem garantido, e o pip do sistema recusa instalar fora de um ambiente virtual (PEP 668). O repositório não tem requirements nem pyproject.\n\nO QUE FAZER:\n1. Crie requirements-dev.txt na raiz com uma linha só: pytest==<versão>, com a versão exata que pytest --version mostra na worktree.\n2. No ci.yml, acrescente no fim um passo 'Rodar os testes do script de tags' que cria um ambiente virtual com o python3 do runner (python3 -m venv .venv), instala com .venv/bin/pip install -r requirements-dev.txt e roda .venv/bin/python -m pytest -q. Sem setup-python, sem action nova e sem cache.\n3. Atualize no README a frase sobre o que a CI do GitHub roda, sem repetir a lista de âncoras (o item 10 da dívida tirou isso do README).\n4. Confira que o .gitignore da tarefa anterior já ignora .venv/; se não ignorar, pare e diga no PR.\n\nPRONTO QUANDO: pytest -q passa na worktree (cole o fim da saída); ruff check . fica verde; a CI do PR mostra o passo novo verde com os 4 testes (gh run view <id> --log, cole a linha 'passed'); git diff origin/main --stat mostra só ci.yml, README.md e requirements-dev.txt; o diff do ci.yml só acrescenta o passo no fim (cole). A tarefa não sai de docs/divida.md e não muda o estado de nenhum item; se a revisão da dívida tiver registrado isso como item, diga no PR qual é, sem mexer nele.\n\nNÃO FAZER: não mexer na linha uses: (item 9), no cabeçalho permissions e concurrency, nos outros passos nem nas linhas 'exigir'; não mudar o script nem os testes; não usar pip com --break-system-packages; não acrescentar outra dependência.\n\nREGRAS DA CASA: (1) O repositório não tem CLAUDE.md nem modelo de PR. Se a realidade contradisser este prompt, pare e explique no PR. (2) Branch próprio a partir da main atualizada, nunca commit na main; push só para origin, sem --force; PR com a CI do GitHub; confira a CI no máximo uma vez no fim. (3) Nunca leia secrets/ nem dados/. (4) Antes do commit rode pytest -q e ruff check . e cole as duas saídas no PR. (5) Todo merge na main publica o site sozinho pelo GitHub Pages. Não renomeie index.html nem privacidade.html. (6) No corpo do PR escreva 'Rotas do backend: nenhuma'. Use os 7 itens da Definition of Done do jarvis-hub (não há .github/pull_request_template.md aqui), cada um com a linha Evidência, e a seção Como voltar. (7) Texto em português. (8) Título do PR começa com [CRITICO]; commit termina com a linha Co-Authored-By do modelo em uso."
+  },
+  {
+    "titulo": "Revisar a dívida técnica depois da leva de 27/12 e registrar os itens novos em docs/divida.md",
+    "repo": "vini-fmo/agenda-espelho-site",
+    "risco": {
+      "nivel": "leve",
+      "motivo": "Só documentação: acrescenta itens em docs/divida.md e atualiza o escopo e o topo. Código, CI, páginas, Pages, segredos e dados pessoais ficam como estão."
+    },
+    "modelo": "claude-sonnet-5-5",
+    "effort": "medium",
+    "prioridade": 5,
+    "depende_de": [
+      "Corrigir D10: README diz o que cada passo da CI protege e remete ao ci.yml, sem repetir a lista de âncoras"
+    ],
+    "max_budget_usd": 2.0,
+    "max_turns": 30,
+    "rotas_backend": [],
+    "prompt": "CONTEXTO: Repositório vini-fmo/agenda-espelho-site, um site estático publicado pelo GitHub Pages a cada merge na main. A última revisão de docs/divida.md foi em 27/12 no commit c33e9b8 (PR #14) e acrescentou os itens 10 a 12. Desde então entraram, ou estão na fila: o script de tags com teste (PR #13), o fechamento do item 3, o .gitignore, o item 10, o item 11, o pytest na CI (leva de 28/12, docs/planos/2026-12-28-leva.json) e o item 9 (leva de 26/12). Os itens 1 e 12 esperam decisão do Vinícius.\n\nO QUE FAZER:\n1. Revise os arquivos versionados na main de hoje (git ls-tree -r --name-only origin/main) com o mesmo critério das revisões de 25/12 e 27/12: arquitetura, confiabilidade, uso e gargalo. Olhe em especial o que entrou depois de c33e9b8: .github/scripts/conferir_html.py, tests/, docs/decisoes/ e o README de hoje.\n2. Acrescente cada achado que valha registrar como item 13 em diante, na tabela e no detalhe, no mesmo formato: Problema, Prova (arquivo:linha), Efeito prático, Conserto proposto, Risco de mexer e Estado ('aberto' ou 'espera decisão', dizendo de quem e sobre o quê). Ordene pelo que vale a pena.\n3. Atualize o parágrafo de escopo com o commit revisado e a data, e o 'O que vale a pena agora' com os itens abertos de hoje.\n4. Não registre o que já está numa tarefa (lista do CONTEXTO) nem o que já é hipótese registrada (o Pages publicar por fora da CI está no item 6 e no README). Antes, confira gh pr list --state open e cite no PR o que achou aberto.\n5. Não mude o texto nem o estado dos itens 1 a 12.\n\nPRONTO QUANDO: cada item novo tem a prova arquivo:linha conferida na main (o grep -n e a saída, colados no PR); toda afirmação medida (tempo, contagem) tem comando e saída no PR ou vem marcada como hipótese; git diff origin/main -- docs/divida.md não mexe nas linhas dos itens 1 a 12 (só acrescenta linhas e muda o escopo e o topo); a CI do PR está verde (gh run list --branch <branch> --limit 3). Se a revisão não achar nada que valha registrar, diga isso no PR e só atualize o escopo. A tarefa não fecha item da dívida, logo não há estado a mudar nem xfail a inverter.\n\nNÃO FAZER: não mudar código, CI, páginas nem README; não consertar nada que registrar; não chamar gh api.\n\nREGRAS DA CASA: (1) O repositório não tem CLAUDE.md nem modelo de PR. Se a realidade contradisser este prompt, pare e explique no PR. (2) Branch próprio a partir da main atualizada, nunca commit na main; push só para origin, sem --force; PR com a CI do GitHub; confira a CI no máximo uma vez no fim. (3) Nunca leia secrets/ nem dados/. (4) Antes do commit rode pytest -q e ruff check . e cole as duas saídas no PR. (5) Todo merge na main publica o site sozinho pelo GitHub Pages. Não renomeie index.html nem privacidade.html. (6) No corpo do PR escreva 'Rotas do backend: nenhuma'. Use os 7 itens da Definition of Done do jarvis-hub (não há .github/pull_request_template.md aqui), cada um com a linha Evidência, e a seção Como voltar. (7) Texto em português. (8) Título do PR começa com [VERDE]; commit termina com a linha Co-Authored-By do modelo em uso."
+  }
+]
