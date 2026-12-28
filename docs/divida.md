@@ -18,7 +18,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 8 | Páginas sem ícone declarado | gargalo | P | baixo | feito (PR #9) |
 | 9 | Action da CI presa por tag, não por SHA | confiabilidade | P | baixo | aberto |
 | 10 | README repete a lista da CI e das páginas sem conferência | confiabilidade | P | baixo | feito (PR #18) |
-| 11 | Workflow sem `permissions` e sem `concurrency` | confiabilidade | P | baixo | aberto |
+| 11 | Workflow sem `permissions` e sem `concurrency` | confiabilidade | P | baixo | feito (PR #19) |
 | 12 | Contato da política é de um domínio de trabalho | uso | P | baixo | espera decisão |
 
 ## Detalhe dos itens
@@ -107,7 +107,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** sem `permissions:`, o token herda o padrão do repositório, que não foi consultado aqui (hipótese: se o padrão for leitura e escrita, o job tem mais poder do que precisa, embora hoje só leia arquivos). Sem `concurrency`, dois pushes seguidos no mesmo PR rodam duas CIs; o custo é pequeno, pois a CI leva segundos.
 - **Conserto proposto:** `permissions: contents: read` no topo e, se quiser, `concurrency` com `cancel-in-progress` para pull request.
 - **Risco de mexer:** baixo. Se um passo futuro precisar escrever, falha com erro de permissão claro.
-- **Estado:** aberto
+- **Estado:** feito (PR #19)
 
 ### 12. Contato da política é de um domínio de trabalho
 - **Problema:** o único contato da política, a quem o titular pede a exclusão do índice, usa um domínio de empresa (`grep -n -o -e "mailto:[^\"]*" privacidade.html` -> `44:mailto:viniciusfmo@skyventure.com.br`), e a página descreve uma ferramenta de uso pessoal e não comercial.
