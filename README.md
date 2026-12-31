@@ -32,4 +32,4 @@ Workflow `ci` (`.github/workflows/ci.yml`), job `html`, roda em pull request e e
 
 A lista exata de âncoras obrigatórias e das exceções de link está no `ci.yml`, e é lá que se muda; este README não a repete.
 
-Testes do script: `pytest` (arquivo `tests/test_conferir_html.py`). A CI do GitHub não roda o pytest; roda só o script `.github/scripts/conferir_html.py`, no passo `Conferir que as tags HTML abrem e fecham em ordem`.
+Testes do script: `pytest` (arquivo `tests/test_conferir_html.py`). A CI do GitHub também roda esses testes, no passo `Rodar os testes do script de tags`, num ambiente virtual criado a partir de `requirements-dev.txt`; o script `.github/scripts/conferir_html.py` roda no passo `Conferir que as tags HTML abrem e fecham em ordem`.

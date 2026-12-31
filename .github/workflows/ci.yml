@@ -51,3 +51,8 @@ jobs:
           done
       - name: Conferir que as tags HTML abrem e fecham em ordem
         run: python3 .github/scripts/conferir_html.py *.html
+      - name: Rodar os testes do script de tags
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements-dev.txt
+          .venv/bin/python -m pytest -q
