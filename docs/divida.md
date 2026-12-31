@@ -22,7 +22,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 12 | Contato da política é de um domínio de trabalho | uso | P | baixo | espera decisão |
 | 13 | Conferidor de tags deixa passar `<div/>` autofechado e marcação truncada | confiabilidade | P | baixo | aberto |
 | 14 | Laço de links da CI só vê atributo entre aspas duplas | confiabilidade | P | baixo | aberto |
-| 15 | Decisão e README dizem `p` e `li`, o script exige toda tag não vazia | uso | P | baixo | aberto |
+| 15 | Decisão e README dizem `p` e `li`, o script exige toda tag não vazia | uso | P | baixo | feito (PR #25) |
 
 ## Detalhe dos itens
 
@@ -142,4 +142,4 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** quem seguir a decisão acha que só `p` e `li` travam. Uma tabela ou lista de opções, escrita legitimamente sem `</td>` ou `</option>`, dá vermelho com a mensagem "abre e não fecha", e a decisão manda mudar o script só quando for `p` ou `li`. Conferido em 28/12/2026: `grep -n -i -e "<td" -e "<tr" -e "<option" -e "<dd" -e "<dt" *.html` -> sem saída em `index.html` e `privacidade.html`: hoje as páginas não usam essas tags.
 - **Conserto proposto:** escolher entre (a) corrigir a decisão, o README e a docstring para dizer "toda tag não vazia", ou (b) criar o conjunto `OPCIONAIS` e exigir fechamento só de `p` e `li`. A (a) é só texto e combina com o script como está.
 - **Risco de mexer:** baixo na (a). Na (b), o script e a decisão mudam juntos e a regra do item 13 precisa ser revista.
-- **Estado:** aberto
+- **Estado:** feito (PR #25)
