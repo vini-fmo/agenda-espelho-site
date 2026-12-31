@@ -4,7 +4,8 @@ Uso: python3 .github/scripts/conferir_html.py arquivo.html [...]
 
 Falha (saída 1) com mensagens "arquivo:linha:tag: motivo" quando uma tag que
 não é vazia abre e não fecha, fecha sem ter aberto ou fecha fora de ordem.
-Só biblioteca padrão. p e li são tratados como de fechamento obrigatório.
+Só biblioteca padrão. Toda tag fora de VAZIOS tem fechamento obrigatório,
+inclusive as que o HTML permite omitir (p, li, td, tr, option, dd, dt).
 """
 
 import sys

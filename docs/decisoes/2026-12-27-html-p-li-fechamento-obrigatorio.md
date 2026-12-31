@@ -1,4 +1,5 @@
 # Decisão: `p` e `li` têm fechamento obrigatório na conferência de HTML
+Substituída por docs/decisoes/2026-12-31-html-fechamento-obrigatorio-toda-tag-nao-vazia.md
 
 Data: 2026-12-27
 
