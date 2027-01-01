@@ -4,10 +4,13 @@ Uso: python3 .github/scripts/conferir_html.py arquivo.html [...]
 
 Falha (saída 1) com mensagens "arquivo:linha:tag: motivo" quando uma tag que
 não é vazia abre e não fecha, fecha sem ter aberto ou fecha fora de ordem.
+Também falha com tag autofechada que não é vazia (<div/> segue aberta no HTML)
+e com marcação truncada no fim do arquivo (comentário sem --> ou tag sem >).
 Só biblioteca padrão. Toda tag fora de VAZIOS tem fechamento obrigatório,
 inclusive as que o HTML permite omitir (p, li, td, tr, option, dd, dt).
 """
 
+import re
 import sys
 from html.parser import HTMLParser
 
@@ -32,8 +35,12 @@ class Conferidor(HTMLParser):
             self.pilha.append((tag, self.getpos()[0]))
 
     def handle_startendtag(self, tag: str, attrs: list) -> None:
-        # <tag/> já vem fechada
-        pass
+        # No HTML a barra só vale para tag vazia: <div/> segue aberta.
+        if tag not in VAZIOS:
+            self._erro(
+                self.getpos()[0], tag,
+                "autofechada, mas não é vazia (o HTML a trata como aberta)",
+            )  # fmt: skip
 
     def handle_endtag(self, tag: str) -> None:
         linha = self.getpos()[0]
@@ -51,6 +58,22 @@ class Conferidor(HTMLParser):
             )  # fmt: skip
         self.pilha.pop()
 
+    def truncado(self, texto: str) -> None:
+        # Antes do close(), o que o parser não conseguiu fechar fica em rawdata.
+        # O close() descarta ou repassa esse resto como texto, conforme a versão
+        # do Python, por isso a checagem é feita aqui.
+        resto = self.rawdata
+        if not resto.startswith("<") or len(resto) > len(texto):
+            return
+        linha = texto.count("\n", 0, len(texto) - len(resto)) + 1
+        if resto.startswith("<!--"):
+            self._erro(linha, "<!--", "comentário sem --> até o fim do arquivo")
+        elif re.match(r"</?[A-Za-z]", resto):
+            nome = re.match(r"</?([A-Za-z][^\s/>]*)", resto).group(1).lower()
+            self._erro(linha, nome, "tag sem > até o fim do arquivo (marcação truncada)")
+        elif re.match(r"<[!?]", resto):
+            self._erro(linha, resto[:2], "marcação sem > até o fim do arquivo")
+
     def fim(self) -> list[str]:
         self.close()
         for tag, linha in self.pilha:
@@ -63,6 +86,7 @@ def conferir(caminho: str) -> list[str]:
         texto = f.read()
     c = Conferidor(caminho)
     c.feed(texto)
+    c.truncado(texto)
     return c.fim()
 
 
