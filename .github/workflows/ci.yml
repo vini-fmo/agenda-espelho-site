@@ -38,17 +38,7 @@ jobs:
           exigir privacidade.html '<h2>Contato</h2>'
           exigir privacidade.html 'Última atualização'
           exigir index.html 'href="privacidade.html"'
-          for f in *.html; do
-            # O while recebe os alvos por pipe e roda num subshell: o exit 1 de dentro
-            # só encerra o subshell. O "|| exit 1" depois do done repassa essa falha ao passo.
-            grep -o -E -e '(href|src)="[^"]*"' "$f" | sed -E -e 's/^(href|src)="//' -e 's/"$//' | while IFS= read -r h; do
-              case "$h" in
-                http:*|https:*|mailto:*|data:*|'#'*) continue ;;
-              esac
-              alvo="${h%%#*}"
-              test -s "$alvo" || { echo "link quebrado em $f: \"$h\" aponta para arquivo que não existe ou está vazio: $alvo"; exit 1; }
-            done || exit 1
-          done
+          python3 .github/scripts/conferir_links.py *.html
       - name: Conferir que as tags HTML abrem e fecham em ordem
         run: python3 .github/scripts/conferir_html.py *.html
       - name: Rodar os testes do script de tags
