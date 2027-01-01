@@ -30,6 +30,6 @@ Workflow `ci` (`.github/workflows/ci.yml`), job `html`, roda em pull request e e
 2. `Conferir seções obrigatórias e links internos`: protege o que o Google exige na política de privacidade e os links entre as páginas.
 3. `Conferir que as tags HTML abrem e fecham em ordem`: protege contra tag que abre e não fecha, fecha sem abrir ou fecha fora de ordem, tag não vazia autofechada (`<div/>` segue aberta no HTML) e marcação truncada no fim do arquivo (comentário sem `-->` ou tag sem `>`). Toda tag fora de `VAZIOS` tem fechamento obrigatório, inclusive as que o HTML permite omitir (`p`, `li`, `td`, `tr`, `option`, `dd`, `dt`) (decisão em `docs/decisoes/2026-12-31-html-fechamento-obrigatorio-toda-tag-nao-vazia.md`).
 
-A lista exata de âncoras obrigatórias e das exceções de link está no `ci.yml`, e é lá que se muda; este README não a repete.
+A lista exata de âncoras obrigatórias está no `ci.yml`, e as exceções de link (`IGNORADOS`) estão em `.github/scripts/conferir_links.py`; é lá que se mudam, e este README não as repete.
 
-Testes do script: `pytest` (arquivo `tests/test_conferir_html.py`). A CI do GitHub também roda esses testes, no passo `Rodar os testes do script de tags`, num ambiente virtual criado a partir de `requirements-dev.txt`; o script `.github/scripts/conferir_html.py` roda no passo `Conferir que as tags HTML abrem e fecham em ordem`.
+Testes dos scripts: `pytest` (arquivos `tests/test_conferir_html.py` e `tests/test_conferir_links.py`). A CI do GitHub também roda esses testes, no passo `Rodar os testes do script de tags`, num ambiente virtual criado a partir de `requirements-dev.txt`; o script `.github/scripts/conferir_html.py` roda no passo `Conferir que as tags HTML abrem e fecham em ordem`.

@@ -76,5 +76,7 @@ def test_href_so_com_query_falha(tmp_path):
 
 
 def test_paginas_do_site_passam():
+    # Depende do conteúdo atual de index.html e privacidade.html: se uma página
+    # mudar e o teste ficar vermelho, confira primeiro o link da página.
     for nome in ("index.html", "privacidade.html"):
         assert conferir_links.main([str(RAIZ / nome)]) == 0
