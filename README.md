@@ -28,7 +28,7 @@ Workflow `ci` (`.github/workflows/ci.yml`), job `html`, roda em pull request e e
 
 1. `Conferir que as páginas existem e não estão vazias`: protege contra publicar página faltando, vazia ou sem `<html`.
 2. `Conferir seções obrigatórias e links internos`: protege o que o Google exige na política de privacidade e os links entre as páginas.
-3. `Conferir que as tags HTML abrem e fecham em ordem`: protege contra tag que abre e não fecha, fecha sem abrir ou fecha fora de ordem. Toda tag fora de `VAZIOS` tem fechamento obrigatório, inclusive as que o HTML permite omitir (`p`, `li`, `td`, `tr`, `option`, `dd`, `dt`) (decisão em `docs/decisoes/2026-12-31-html-fechamento-obrigatorio-toda-tag-nao-vazia.md`).
+3. `Conferir que as tags HTML abrem e fecham em ordem`: protege contra tag que abre e não fecha, fecha sem abrir ou fecha fora de ordem, tag não vazia autofechada (`<div/>` segue aberta no HTML) e marcação truncada no fim do arquivo (comentário sem `-->` ou tag sem `>`). Toda tag fora de `VAZIOS` tem fechamento obrigatório, inclusive as que o HTML permite omitir (`p`, `li`, `td`, `tr`, `option`, `dd`, `dt`) (decisão em `docs/decisoes/2026-12-31-html-fechamento-obrigatorio-toda-tag-nao-vazia.md`).
 
 A lista exata de âncoras obrigatórias e das exceções de link está no `ci.yml`, e é lá que se muda; este README não a repete.
 

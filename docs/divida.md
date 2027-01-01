@@ -1,8 +1,8 @@
 # Dívida técnica: agenda-espelho-site
 
-**O que vale a pena agora:** (1) item 13: o conferidor de tags deixa passar `<div/>` e `<ul/>` autofechados, que o HTML trata como abertos, e também um comentário ou uma tag truncada no fim do arquivo (medido, ver o detalhe). É o passo que existe para pegar tag mal fechada. (2) item 14: o laço de links da CI só enxerga atributo entre aspas duplas; um `href` com aspa simples ou sem aspas não é conferido (medido com `grep`). Os itens 1 (política acoplada ao backend) e 12 (contato) seguem esperando o Vinícius, e o 9 (checkout por SHA) está numa tarefa. Os itens 2, 3, 10 e 11 foram feitos.
+**O que vale a pena agora:** (1) item 14: o laço de links da CI só enxerga atributo entre aspas duplas; um `href` com aspa simples ou sem aspas não é conferido (medido com `grep`). Os itens 1 (política acoplada ao backend) e 12 (contato) seguem esperando o Vinícius, e o 9 (checkout por SHA) está numa tarefa. Os itens 2, 3, 10 e 11 foram feitos.
 
-**Abertos de hoje (28/12):** item 9 (checkout por tag, já numa tarefa da leva de 26/12), itens 13 e 14 (abertos), item 1 (espera decisão do Vinícius) e item 12 (espera decisão do Vinícius). Pelo que vale a pena: 13, 14, 9; depois 1 e 12, que dependem do Vinícius.
+**Abertos de hoje (28/12):** item 9 (checkout por tag, já numa tarefa da leva de 26/12), item 14 (aberto), item 1 (espera decisão do Vinícius) e item 12 (espera decisão do Vinícius). Pelo que vale a pena: 14, 9; depois 1 e 12, que dependem do Vinícius.
 
 Escopo da revisão: os três arquivos versionados na main (`index.html`, `privacidade.html`, `.github/workflows/ci.yml`), no commit 047a81a. Revisão de 28/12/2026 no commit 6113db2 (`git ls-tree -r --name-only origin/main`), sobre todos os arquivos versionados, com foco no que entrou depois de c33e9b8 (`.github/scripts/conferir_html.py`, `tests/`, `docs/decisoes/`, o README e o `ci.yml` de hoje): acrescentou os itens 13 a 15. Ficaram de fora, por já estarem numa tarefa, o pytest na CI e a dependência dele (`docs/planos/2026-12-28-leva.json`), o `.gitignore` (a main ainda não o tem) e o checkout por SHA (item 9). `gh pr list --state open` não achou PR aberto. Revisão de 27/12/2026 no commit c33e9b8, sobre os arquivos de hoje (`README.md`, `estilo.css`, `docs/`, as duas páginas e o `ci.yml`): acrescentou os itens 10 a 12. Ficaram de fora, por já estarem numa tarefa, o HTML bem formado e os alvos de `src` (PR #13 aberto), o checkout por SHA (item 9) e os trechos ambíguos (item 3). A hipótese de que o Pages publica por fora da CI já está no item 6 (`docs/divida.md:68`) e no README (`README.md:10`, "Hipótese não verificada: o Pages publica mesmo com a CI vermelha."), e não virou item novo. A ligação entre a data da política e o texto é parte do item 1. É um site estático de duas páginas, sem backend neste repositório. Não há gargalo de desempenho que valha registrar: a CI faz um único laço de `test`/`grep`. Medido com `gh run list --limit 3` em 25/12/2026: o job `ci` levou 11 s na main e 6 s no PR, e o `pages build and deployment` levou 37 s. O item 8 é a única leitura desnecessária, e é menor.
 
@@ -20,7 +20,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 | 10 | README repete a lista da CI e das páginas sem conferência | confiabilidade | P | baixo | feito (PR #18) |
 | 11 | Workflow sem `permissions` e sem `concurrency` | confiabilidade | P | baixo | feito (PR #19) |
 | 12 | Contato da política é de um domínio de trabalho | uso | P | baixo | espera decisão |
-| 13 | Conferidor de tags deixa passar `<div/>` autofechado e marcação truncada | confiabilidade | P | baixo | aberto |
+| 13 | Conferidor de tags deixa passar `<div/>` autofechado e marcação truncada | confiabilidade | P | baixo | feito (PR #26) |
 | 14 | Laço de links da CI só vê atributo entre aspas duplas | confiabilidade | P | baixo | aberto |
 | 15 | Decisão e README dizem `p` e `li`, o script exige toda tag não vazia | uso | P | baixo | feito (PR #25) |
 
@@ -126,7 +126,7 @@ Escopo da revisão: os três arquivos versionados na main (`index.html`, `privac
 - **Efeito prático:** quem escrever `<ul/>` ou `<div/>` por hábito de XML passa verde, e o navegador junta o resto da página dentro da tag. Um `-->` esquecido esconde o fim da página sem erro. Conferido em 28/12/2026: `grep -n -E -e '<[a-z]+[^>]*/>' -e '<!--' *.html` -> sem saída em `index.html` e `privacidade.html` (nenhuma tag autofechada nem comentário), então o risco é de edição futura.
 - **Conserto proposto:** em `handle_startendtag`, aceitar a barra só em `VAZIOS` e dar erro "autofechada, mas não é vazia" nos outros. Em `fim`, acusar comentário ou tag sem fim (por exemplo, olhando `self.rawdata` depois de `close()`). Um teste por caso em `tests/test_conferir_html.py`.
 - **Risco de mexer:** baixo. Só a CI e o teste mudam; um falso vermelho trava o merge, nunca derruba o site. Svg embutido com `<path/>` passaria a falhar se entrar numa página (`grep -n -i -e '<svg' *.html` -> sem saída em 28/12/2026: hoje não há svg).
-- **Estado:** aberto
+- **Estado:** feito (PR #26)
 
 ### 14. Laço de links da CI só vê atributo entre aspas duplas
 - **Problema:** o passo que confere `href` e `src` extrai os alvos com um regex que exige aspas duplas e nenhum espaço em volta do `=`. Atributo com aspa simples, sem aspas ou com espaço antes do `=` não é extraído e, portanto, não é conferido.
