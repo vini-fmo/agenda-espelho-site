@@ -6,7 +6,7 @@ Data: 2027-01-02 (registro tardio; a mudança entrou no PR #22, commit 4ac5f05, 
 A CI não rodava o pytest: uma mudança em `conferir_html.py` que quebrasse um teste passava verde (corpo do PR #22). O PR #22 não registrou decisão em `docs/decisoes/`; este arquivo corrige isso.
 
 ## Decisão
-O `ci.yml` ganhou, no fim do job, o passo `Rodar os testes do script de tags`: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements-dev.txt` e `.venv/bin/python -m pytest -q`. O `requirements-dev.txt` fixa `pytest==9.2.0`. O README passou a dizer que a CI roda os testes. O PR #22 conferiu que o `.gitignore` já ignora `.venv/`.
+O `ci.yml` ganhou, no fim do job, o passo `Rodar os testes do script de tags`: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements-dev.txt` e `.venv/bin/python -m pytest -q`. O `requirements-dev.txt` fixa `pytest==9.2.0`. O README passou a dizer que a CI roda os testes. Não verificado aqui: relato do PR #22 de que o `.gitignore` já ignora `.venv/`.
 
 ## Consequência
 - Teste vermelho faz a CI falhar e trava o merge (decorre de o passo rodar `pytest -q`; o diff não traz execução de CI que o mostre).
